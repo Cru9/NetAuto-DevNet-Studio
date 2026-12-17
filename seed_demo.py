@@ -159,10 +159,10 @@ _DEMO_CONFIGS: dict[str, tuple[str, str]] = {
         " description VOZ_IP\n"
         "quit\n",
     ),
-    "rtr-devnet-iosxe-01": (
+    "rtr-core-iosxe-01": (
         '{\n'
         '  "Cisco-IOS-XE-native:native": {\n'
-        '    "hostname": "rtr-devnet-iosxe-01",\n'
+        '    "hostname": "rtr-core-iosxe-01",\n'
         '    "version": "17.9",\n'
         '    "ntp": {"server": [{"ip": "192.168.10.2"}]},\n'
         '    "logging": {"host": [{"ipv4": "192.168.10.3"}]},\n'
@@ -178,7 +178,7 @@ _DEMO_CONFIGS: dict[str, tuple[str, str]] = {
         '}\n',
         '{\n'
         '  "Cisco-IOS-XE-native:native": {\n'
-        '    "hostname": "rtr-devnet-iosxe-01",\n'
+        '    "hostname": "rtr-core-iosxe-01",\n'
         '    "version": "17.9",\n'
         '    "ntp": {"server": [{"ip": "192.168.10.2"}]},\n'
         '    "logging": {"host": [{"ipv4": "192.168.10.3"}]},\n'
@@ -253,7 +253,7 @@ def ensure_demo_environment(
         sample_events = [
             ("backup", "sw-acceso-sf300-01", "cisco_s300", "SSH / Netmiko", "OK", 380, "Sin cambios", "Backup programado completado"),
             ("backup", "sw-distribucion-s5735-01", "huawei", "SSH / Netmiko", "OK", 410, "Sin cambios", "Backup programado completado"),
-            ("backup", "rtr-devnet-iosxe-01", "iosxe_restconf", "HTTPS / RESTCONF (YANG + JSON)", "OK", 290, "Sin cambios", "Snapshot YANG/JSON guardado"),
+            ("backup", "rtr-core-iosxe-01", "iosxe_restconf", "HTTPS / RESTCONF (YANG + JSON)", "OK", 290, "Sin cambios", "Snapshot YANG/JSON guardado"),
             ("audit", "sw-acceso-sf300-01", "cisco_s300", "SSH / Netmiko", "OK", 520, "", "Auditoria completada (3 VLANs detectadas)"),
             ("deploy_vlans", "sw-distribucion-s5735-01", "huawei", "SSH / Netmiko", "OK", 1120, "4 lineas cambiadas", "VLAN 200 (VOZ_IP) aplicada y verificada con TextFSM"),
             ("configure_port", "sw-acceso-sf300-01", "cisco_s300", "SSH / Netmiko", "OK", 640, "2 lineas cambiadas", "Puerto gi1/0/12 configurado (ACCESS, VLAN 100, UP)"),

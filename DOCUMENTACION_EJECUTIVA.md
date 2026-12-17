@@ -80,7 +80,7 @@ flowchart LR
   - Realizar **Importación masiva desde CSV o Excel (`.xlsx`)**: incluye descarga de plantilla CSV, validación fila por fila con vista previa de errores, política para duplicados (*Omitir* o *Actualizar*), guardado atómico y registro en auditoría.
 
 #### 3. Despliegue de VLANs (`app_pages/deploy_vlans.py`)
-- **Qué hace:** Aplica el ciclo completo DevNet (*Intent -> Validación -> Traducción -> Canary -> Verificación -> Post-Diff*) para aprovisionamiento de VLANs.
+- **Qué hace:** Aplica el ciclo completo NetDevOps (*Intent -> Validación -> Traducción -> Canary -> Verificación -> Post-Diff*) para aprovisionamiento de VLANs.
 - **Qué puede hacer el usuario:**
   - Editar el catálogo declarativo de VLANs (`config_vars/vlans.yaml`) con validación inmediata de rangos (2..4094), duplicados y nombres sin espacios.
   - Inspeccionar la traducción exacta en 5 formatos: Intent JSON, CLI Cisco SF300, CLI Huawei S5735, payload RESTCONF JSON y RPC NETCONF XML.

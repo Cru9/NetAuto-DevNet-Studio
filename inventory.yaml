@@ -36,12 +36,12 @@ devices:
     verify_ssl: true
     hostkey_verify: false
 
-  - name: rtr-devnet-iosxe-01
-    host: sandbox-iosxe-latest-1.cisco.com
+  - name: rtr-core-iosxe-01
+    host: 192.168.10.254
     device_type: iosxe_restconf
     transport: https
-    group: sandbox
-    site: devnet-cloud
+    group: core
+    site: datacenter
     port: 443
     cred_prefix: CISCO
     verify_ssl: false

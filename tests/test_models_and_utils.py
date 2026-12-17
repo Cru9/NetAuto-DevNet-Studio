@@ -27,7 +27,7 @@ class TestModels(unittest.TestCase):
 
         dev_fqdn = DeviceModel(
             name="rtr-edge-01",
-            host="sandbox-iosxe-latest-1.cisco.com",
+            host="rtr-edge-01.corp.local",
             device_type="iosxe_restconf",
             port=443,
             verify_ssl=False,

@@ -1,4 +1,4 @@
-# Ejercicios Prácticos DevNet — NetAuto DevNet Studio
+# Ejercicios Prácticos de Automatización de Red — NetAuto DevNet Studio
 
 Esta guía permite probar y demostrar paso a paso las capacidades de **NetAuto DevNet Studio** en **Modo Demo** (`.\iniciar_demo.bat` en Windows o `NETAUTO_DEMO_MODE=true streamlit run app.py` en Linux/macOS), sin necesidad de tener switches físicos conectados.
 
@@ -23,7 +23,7 @@ Esta guía permite probar y demostrar paso a paso las capacidades de **NetAuto D
 ---
 
 ## Ejercicio 2 — Un Solo Intent, 4 Tecnologías (CLI, RESTCONF y NETCONF)
-**Objetivo:** Comprobar el concepto clave de **DevNet (Model-Driven & Intent-Based Networking)**.
+**Objetivo:** Comprobar el concepto clave de **Model-Driven & Intent-Based Networking (NetDevOps)**.
 
 1. Ve a **Despliegue de VLANs**.
 2. En la tabla editable del Intent, intenta agregar una VLAN duplicada o un nombre con espacios (ej. `RED INVITADOS`): observa cómo la validación estilo YANG bloquea el guardado y el despliegue.

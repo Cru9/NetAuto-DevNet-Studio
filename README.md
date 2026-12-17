@@ -12,7 +12,7 @@
 
 **NetAuto DevNet Studio** es una plataforma profesional de **automatización, monitoreo NOC, cumplimiento (*Hardening*) y gobierno de red multivendor** construida en Python. Unifica bajo un mismo flujo *NetDevOps* la gestión de switches **Cisco Small Business (SF300)**, **Huawei VRP v5 (S5735)** y equipos **Cisco IOS-XE (RESTCONF / NETCONF)**.
 
-> **¿Qué demuestra este proyecto?** Cómo aplicar principios reales de **Cisco DevNet / NetDevOps** en producción: *Source of Truth* declarativo, validación estricta estilo YANG (Pydantic), traducción multivendor (Jinja2 / JSON / XML), despliegues Canary con *Dry-Run*, verificación real con NTC-Templates/TextFSM, detección de *Configuration Drift*, alertas por Telegram, IAM con `bcrypt` + 16 permisos granulares y auditoría forense en SQLite.
+> **¿Qué demuestra este proyecto?** Cómo aplicar principios reales de **NetDevOps e Ingeniería de Red Programable** en producción: *Source of Truth* declarativo, validación estricta estilo YANG (Pydantic), traducción multivendor (Jinja2 / JSON / XML), despliegues Canary con *Dry-Run*, verificación real con NTC-Templates/TextFSM, detección de *Configuration Drift*, alertas por Telegram, IAM con `bcrypt` + 16 permisos granulares y auditoría forense en SQLite.
 
 ---
 
@@ -104,7 +104,7 @@ Abre **http://127.0.0.1:8501** e inicia sesión con cualquiera de las cuentas de
 
 ---
 
-## Ejercicios Prácticos Guiados (Laboratorio DevNet)
+## Ejercicios Prácticos Guiados (Laboratorio NetDevOps)
 
 Incluimos una guía paso a paso con **6 ejercicios prácticos** en **[EJERCICIOS_DEVNET.md](EJERCICIOS_DEVNET.md)** para aprender y demostrar:
 1. Validación estricta de inventario e importación masiva CSV/Excel.
@@ -170,8 +170,10 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Autor y Licencia
+## Autor, Licencia y Aviso Legal
 
 - **Autor / Propietario:** [Cru9](https://github.com/Cru9)
 - **Versión:** `1.0.0`
 - **Licencia:** [MIT](LICENSE)
+
+> **Aviso de independencia y marcas registradas:** Este es un proyecto independiente de código abierto desarrollado desde cero por [Cru9](https://github.com/Cru9). No está afiliado, asociado, autorizado, patrocinado ni respaldado por Cisco Systems, Inc., Huawei Technologies Co., Ltd. ni ningún otro fabricante. Los nombres de productos, sistemas operativos y protocolos (como Cisco, IOS-XE, Huawei, VRP, RESTCONF, NETCONF, SSH) son marcas registradas o estándares de sus respectivos propietarios y se mencionan únicamente para describir compatibilidad técnica.
