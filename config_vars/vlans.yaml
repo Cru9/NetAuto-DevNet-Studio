@@ -1,0 +1,5 @@
+vlans:
+- id: 100
+  name: DATOS_OFICINA
+- id: 200
+  name: VOZ_IP

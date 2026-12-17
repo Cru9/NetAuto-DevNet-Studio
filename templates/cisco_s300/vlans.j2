@@ -1,0 +1,10 @@
+vlan database
+{% for vlan in vlans %}
+vlan {{ vlan.id }}
+{% endfor %}
+exit
+{% for vlan in vlans %}
+interface vlan {{ vlan.id }}
+name {{ vlan.name }}
+exit
+{% endfor %}

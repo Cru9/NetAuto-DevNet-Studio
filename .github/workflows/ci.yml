@@ -1,0 +1,31 @@
+name: CI - NetAuto DevNet Studio
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Verify Python syntax and Streamlit accessibility compliance
+        run: |
+          python -m compileall -q app.py auth_rbac.py audit_logger.py compliance_engine.py drivers.py excel_exporter.py models.py net_utils.py notifier.py scheduler_service.py seed_demo.py ui_helpers.py user_store.py app_pages tests
+          python -c "import pathlib; files = [pathlib.Path('app.py'), pathlib.Path('auth_rbac.py'), *sorted(pathlib.Path('app_pages').glob('*.py'))]; bad = [(f.name, pat) for f in files for pat in ['use_container_width', 'unsafe_allow_html', 'st.html(', 'page_title='] if pat in f.read_text(encoding='utf-8')]; assert not bad, bad; print('Accessibility & API check OK')"
+
+      - name: Run automated test suite (Unit + Streamlit AppTest)
+        run: pytest -v

@@ -1,0 +1,48 @@
+# Inventario multivendor de ejemplo (Cisco SF300 + Huawei S5735 + Cisco IOS-XE RESTCONF)
+# Reemplaza estas IPs de laboratorio por las de tu red antes de operar en produccion.
+# Las credenciales se leen desde .streamlit/secrets.toml o .env (nunca pongas passwords aqui).
+
+devices:
+  - name: sw-acceso-sf300-01
+    host: 192.168.10.11
+    device_type: cisco_s300
+    transport: ssh
+    group: acceso
+    site: edificio-norte
+    port: 22
+    cred_prefix: CISCO
+    verify_ssl: true
+    hostkey_verify: false
+
+  - name: sw-legado-sf300-02
+    host: 192.168.10.12
+    device_type: cisco_s300
+    transport: telnet
+    group: acceso
+    site: edificio-norte
+    port: 23
+    cred_prefix: CISCO
+    verify_ssl: true
+    hostkey_verify: false
+
+  - name: sw-distribucion-s5735-01
+    host: 192.168.10.21
+    device_type: huawei
+    transport: ssh
+    group: distribucion
+    site: core
+    port: 22
+    cred_prefix: HUAWEI
+    verify_ssl: true
+    hostkey_verify: false
+
+  - name: rtr-devnet-iosxe-01
+    host: sandbox-iosxe-latest-1.cisco.com
+    device_type: iosxe_restconf
+    transport: https
+    group: sandbox
+    site: devnet-cloud
+    port: 443
+    cred_prefix: CISCO
+    verify_ssl: false
+    hostkey_verify: false

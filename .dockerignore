@@ -1,0 +1,16 @@
+.venv/
+.git/
+.agents/
+.gitignore
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+backups/
+logs/
+reports/
+tests/
+*.log

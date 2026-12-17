@@ -1,0 +1,19 @@
+# Reverse proxy HTTPS para NetAuto DevNet Studio.
+# - Si NETAUTO_DOMAIN es un dominio publico (ej. netauto.tu-empresa.com), Caddy gestiona TLS automatico (Let's Encrypt).
+# - Si NETAUTO_DOMAIN es "localhost" o una IP/dominio interno, usa "tls internal" (CA interna de Caddy).
+
+{$NETAUTO_DOMAIN:localhost} {
+    tls internal
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    reverse_proxy netauto:8501 {
+        flush_interval -1
+    }
+}

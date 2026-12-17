@@ -1,0 +1,21 @@
+interface {{ interface }}
+{% if description %}
+description {{ description }}
+{% endif %}
+{% if mode == "access" %}
+port link-type access
+port default vlan {{ access_vlan }}
+{% if edge_port %}
+stp edged-port enable
+{% endif %}
+{% else %}
+port link-type trunk
+port trunk pvid vlan {{ native_vlan }}
+port trunk allow-pass vlan {{ huawei_trunk_vlans }}
+{% endif %}
+{% if admin_state == "down" %}
+shutdown
+{% else %}
+undo shutdown
+{% endif %}
+quit

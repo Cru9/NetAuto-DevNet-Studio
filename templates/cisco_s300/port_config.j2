@@ -1,0 +1,21 @@
+interface {{ interface }}
+{% if description %}
+description {{ description }}
+{% endif %}
+{% if mode == "access" %}
+switchport mode access
+switchport access vlan {{ access_vlan }}
+{% if edge_port %}
+spanning-tree portfast
+{% endif %}
+{% else %}
+switchport mode trunk
+switchport trunk native vlan {{ native_vlan }}
+switchport trunk allowed vlan add {{ trunk_allowed_vlans }}
+{% endif %}
+{% if admin_state == "down" %}
+shutdown
+{% else %}
+no shutdown
+{% endif %}
+exit

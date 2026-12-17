@@ -1,0 +1,50 @@
+services:
+  netauto:
+    build: .
+    container_name: netauto-devnet-studio
+    restart: unless-stopped
+    expose:
+      - "8501"
+    environment:
+      # Autenticacion automatica: usa OIDC si existe [auth] en secrets.toml, o IAM local (SQLite + bcrypt)
+      NETAUTO_AUTH_MODE: "${NETAUTO_AUTH_MODE:-auto}"
+      # Descomenta true si deseas exigir exclusivamente SSO OIDC
+      NETAUTO_REQUIRE_OIDC: "${NETAUTO_REQUIRE_OIDC:-false}"
+      TZ: "${TZ:-America/Mexico_City}"
+    volumes:
+      - ./inventory.yaml:/app/inventory.yaml
+      - ./config_vars:/app/config_vars
+      - ./backups:/app/backups
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      # Monta tus secretos reales en solo lectura (copia .streamlit/secrets.toml.example -> .streamlit/secrets.toml)
+      - ./.streamlit/secrets.toml:/app/.streamlit/secrets.toml:ro
+    networks:
+      - netauto_internal
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: netauto-https-proxy
+    restart: unless-stopped
+    depends_on:
+      netauto:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      NETAUTO_DOMAIN: "${NETAUTO_DOMAIN:-localhost}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - netauto_internal
+
+networks:
+  netauto_internal:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

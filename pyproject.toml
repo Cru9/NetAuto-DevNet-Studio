@@ -1,0 +1,54 @@
+[project]
+name = "netauto-devnet-studio"
+version = "1.0.0"
+description = "Plataforma de automatizacion de red multivendor (Cisco SF300, Huawei S5735, RESTCONF, NETCONF)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Cru9" }]
+keywords = ["network-automation", "devnet", "netmiko", "restconf", "netconf", "streamlit", "cisco", "huawei"]
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit[auth]>=1.68.0",
+    "bcrypt>=4.2.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.10.0",
+    "PyYAML>=6.0.0",
+    "Jinja2>=3.1.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.32.0",
+    "netmiko>=4.4.0",
+    "ncclient>=0.6.15",
+    "ntc-templates>=7.0.0",
+    "textfsm>=1.1.3",
+    "openpyxl>=3.1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/Cru9/NetAuto-DevNet-Studio"
+Repository = "https://github.com/Cru9/NetAuto-DevNet-Studio"
+Issues = "https://github.com/Cru9/NetAuto-DevNet-Studio/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
