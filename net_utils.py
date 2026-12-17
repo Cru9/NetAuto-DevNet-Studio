@@ -412,8 +412,11 @@ def parse_inventory_upload(filename: str, raw_bytes: bytes) -> list[dict[str, An
             import openpyxl  # type: ignore[import-not-found]
 
             wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), read_only=True, data_only=True)
-            ws = wb.active
-            all_rows = list(ws.iter_rows(values_only=True))
+            try:
+                ws = wb.active
+                all_rows = list(ws.iter_rows(values_only=True))
+            finally:
+                wb.close()
             if len(all_rows) < 2:
                 return []
             headers = [str(h or "").strip().lower() for h in all_rows[0]]
@@ -429,7 +432,7 @@ def parse_inventory_upload(filename: str, raw_bytes: bytes) -> list[dict[str, An
                     }
                 )
             return parsed
-        except ImportError:
+        except (ImportError, KeyError):
             return _read_xlsx_stdlib(raw_bytes)
 
     if lower.endswith(".csv"):

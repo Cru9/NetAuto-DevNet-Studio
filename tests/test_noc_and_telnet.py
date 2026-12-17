@@ -28,33 +28,12 @@ from net_utils import (
 )
 
 
+from excel_exporter import _write_xlsx_stdlib
+
+
 def _make_minimal_xlsx(rows: list[list[str]]) -> bytes:
-    """Construye un archivo .xlsx minimo valido (OpenXML) en memoria para pruebas."""
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as zf:
-        zf.writestr(
-            "[Content_Types].xml",
-            '<?xml version="1.0" encoding="UTF-8"?>'
-            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-            '<Default Extension="xml" ContentType="application/xml"/>'
-            "</Types>",
-        )
-        row_xml_parts: list[str] = []
-        for r_idx, row in enumerate(rows, start=1):
-            cells = []
-            for c_idx, val in enumerate(row):
-                col_letter = chr(ord("A") + c_idx)
-                cells.append(
-                    f'<c r="{col_letter}{r_idx}" t="inlineStr"><is><t>{val}</t></is></c>'
-                )
-            row_xml_parts.append(f'<row r="{r_idx}">{"".join(cells)}</row>')
-        sheet_xml = (
-            '<?xml version="1.0" encoding="UTF-8"?>'
-            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-            f'<sheetData>{"".join(row_xml_parts)}</sheetData></worksheet>'
-        )
-        zf.writestr("xl/worksheets/sheet1.xml", sheet_xml)
-    return buf.getvalue()
+    """Construye un archivo .xlsx OpenXML completo y valido en memoria (compatible con openpyxl y stdlib)."""
+    return _write_xlsx_stdlib([("Equipos", rows)])
 
 
 class TestTelnetAndReachability(unittest.TestCase):
