@@ -1,5 +1,6 @@
 # NetAuto DevNet Studio `v1.0.0`
 
+[![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://netauto-devnet-studio-8u6eetnhufr8wyjnxag9ql.streamlit.app/)
 [![CI](https://github.com/Cru9/NetAuto-DevNet-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Cru9/NetAuto-DevNet-Studio/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/Version-1.0.0-1D4ED8)
 ![Author](https://img.shields.io/badge/Author-Cru9-0F172A?logo=github)
@@ -11,6 +12,8 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 **NetAuto DevNet Studio** es una plataforma profesional de **automatización, monitoreo NOC, cumplimiento (*Hardening*) y gobierno de red multivendor** construida en Python. Unifica bajo un mismo flujo *NetDevOps* la gestión de switches **Cisco Small Business (SF300)**, **Huawei VRP v5 (S5735)** y equipos **Cisco IOS-XE (RESTCONF / NETCONF)**.
+
+> **Demo Online (sin instalar nada):** Prueba la plataforma interactiva ahora mismo en **[NetAuto DevNet Studio — Live Demo](https://netauto-devnet-studio-8u6eetnhufr8wyjnxag9ql.streamlit.app/)** (modo simulación con cuentas demo integradas en la pantalla de login).
 
 > **¿Qué demuestra este proyecto?** Cómo aplicar principios reales de **NetDevOps e Ingeniería de Red Programable** en producción: *Source of Truth* declarativo, validación estricta estilo YANG (Pydantic), traducción multivendor (Jinja2 / JSON / XML), despliegues Canary con *Dry-Run*, verificación real con NTC-Templates/TextFSM, detección de *Configuration Drift*, alertas por Telegram, IAM con `bcrypt` + 16 permisos granulares y auditoría forense en SQLite.
 
@@ -57,6 +60,11 @@ flowchart LR
 
 ## Inicio Rápido en Modo Demo (para probar y hacer ejercicios)
 
+### Opción A: Probar Online en el Navegador (Recomendado)
+Abre directamente la demo desplegada en Streamlit Community Cloud sin instalar nada:
+- **URL:** https://netauto-devnet-studio-8u6eetnhufr8wyjnxag9ql.streamlit.app/
+
+### Opción B: Ejecutar en Local
 Si clonas este repositorio desde GitHub y quieres **probar todos los módulos, ver gráficos, diffs, reportes Excel, auditoría y practicar ejercicios sin necesidad de switches físicos**, activa el **Modo Demo opt-in**:
 
 ### 1. Clonar e instalar
